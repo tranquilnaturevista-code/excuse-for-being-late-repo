@@ -57,6 +57,8 @@ def validate(text):
         problems.append("double space")
     if any(ord(ch) < 32 or ord(ch) == 127 for ch in text):
         problems.append("control character")
+    if any(ch in "\u00a0\u200b\u200c\u200d\u2060\ufeff" for ch in text):
+        problems.append("invisible or non-breaking character")
     try:
         text.encode("utf-8", errors="strict")
     except UnicodeEncodeError:
